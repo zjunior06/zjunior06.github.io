@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Junior — desenvolvedor, criador do Welo. Produtos brasileiros para a internet, do Brasil para o mundo.">
+<link rel="icon" href="data:,">
+<title>jnralncr.dev — Junior</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --bg-2:#101014;
+    --panel:#141419;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.16);
+    --text:#f5f4f2;
+    --muted:#a7a5ad;
+    --faint:#6f6d78;
+    --red:#F15955;
+    --red-soft:rgba(241,89,85,.14);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--red);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+
+  /* fundo: grade fina + brilho vermelho discreto */
+  .backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(720px 460px at 85% -10%,rgba(241,89,85,.13),transparent 62%),
+      radial-gradient(560px 420px at -10% 38%,rgba(241,89,85,.05),transparent 60%),
+      var(--bg);
+  }
+  .backdrop::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 100%);
+            mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 100%);
+  }
+
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+  /* ---------- topo ---------- */
+  header{position:sticky;top:0;z-index:20;
+    background:rgba(10,10,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .wordmark{font-weight:800;font-size:1.22rem;letter-spacing:-.02em;color:#fff;display:inline-flex;align-items:baseline;min-height:44px;align-items:center}
+  .wordmark .dot{color:var(--red)}
+  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-links a{padding:10px 14px;border-radius:999px;color:var(--muted);font-weight:500;font-size:.95rem;min-height:44px;display:inline-flex;align-items:center;transition:color .2s,background .2s}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .nav-cta{border:1px solid var(--line-strong);color:#fff !important}
+  .nav-cta:hover{border-color:var(--red);background:var(--red-soft) !important}
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);border-radius:999px;padding:8px 14px;
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted)}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none;
+    box-shadow:0 0 0 0 rgba(241,89,85,.55);animation:pulse 2.4s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(241,89,85,0)}100%{box-shadow:0 0 0 0 rgba(241,89,85,0)}}
+  h1{font-size:clamp(2.7rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:26px 0 0}
+  h1 .red{color:var(--red)}
+  .lede{color:var(--muted);font-size:clamp(1.05rem,2vw,1.22rem);line-height:1.65;max-width:34rem;margin:24px 0 0}
+  .lede strong{color:var(--text);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 24px;border-radius:999px;
+    font-weight:600;font-size:1rem;transition:transform .18s,background .18s,border-color .18s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:#fff;color:#0a0a0c}
+  .btn-primary:hover{background:var(--red);color:#fff}
+  .btn-ghost{border:1px solid var(--line-strong);color:#fff}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.45)}
+  .btn svg{flex:none}
+
+  /* janela de código */
+  .code-card{background:linear-gradient(180deg,#15151b,#101014);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .code-head{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .code-head i{width:11px;height:11px;border-radius:50%;background:#2c2c34;display:block}
+  .code-head i:first-child{background:var(--red)}
+  .code-head span{margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--faint)}
+  .code-body{padding:22px 22px 26px;font-family:"IBM Plex Mono",monospace;font-size:.92rem;line-height:1.85;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+  .code-body .k{color:#c792ea}.code-body .v{color:#9ecbff}.code-body .s{color:#a5d6a7}
+  .code-body .p{color:var(--faint)}.code-body .r{color:var(--red)}
+  .cursor{display:inline-block;width:8px;height:1.05em;background:var(--red);vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* faixa */
+  .ticker{border-block:1px solid var(--line);padding:16px 0;overflow:hidden;white-space:nowrap;
+    font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .ticker-track{display:inline-block;animation:tick 30s linear infinite}
+  .ticker b{color:var(--red);font-weight:600}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- seções ---------- */
+  section{padding:78px 0 8px}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+  .section-head .num{font-family:"IBM Plex Mono",monospace;color:var(--red);font-size:.9rem;font-weight:600}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.03em;font-weight:800;margin:0}
+  .section-sub{color:var(--muted);line-height:1.65;max-width:36rem;margin:0 0 36px}
+
+  /* projetos: índice editorial */
+  .project{display:grid;grid-template-columns:64px 1fr auto;gap:8px 24px;align-items:start;
+    padding:34px 18px;margin-inline:-18px;border-top:1px solid var(--line);border-radius:16px;
+    transition:background .22s}
+  .project:last-of-type{border-bottom:1px solid var(--line)}
+  .project:hover{background:rgba(255,255,255,.025)}
+  .project .idx{font-family:"IBM Plex Mono",monospace;color:var(--faint);font-size:.9rem;padding-top:10px}
+  .project h3{font-size:clamp(1.55rem,3.4vw,2.15rem);letter-spacing:-.025em;font-weight:800;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .project h3 .dot{color:var(--red)}
+  .badge{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.06em;
+    color:var(--red);border:1px solid rgba(241,89,85,.45);background:var(--red-soft);
+    border-radius:999px;padding:4px 11px;text-transform:uppercase}
+  .project p{color:var(--muted);line-height:1.65;margin:10px 0 0;max-width:38rem}
+  .project p .slogan{color:var(--text);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  .project-link{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;margin-top:4px;
+    border:1px solid var(--line-strong);border-radius:999px;font-weight:600;font-size:.94rem;white-space:nowrap;
+    transition:border-color .2s,background .2s,color .2s}
+  .project:hover .project-link{border-color:var(--red);background:var(--red-soft)}
+  .project-link svg{transition:transform .2s}
+  .project:hover .project-link svg{transform:translate(2px,-2px)}
+
+  /* sobre */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+  .about-grid p{color:var(--muted);font-size:1.08rem;line-height:1.75;margin:0 0 20px}
+  .about-grid p strong{color:var(--text)}
+  .facts{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-2);overflow:hidden}
+  .fact{display:flex;justify-content:space-between;gap:20px;padding:18px 22px;border-bottom:1px solid var(--line)}
+  .fact:last-child{border-bottom:0}
+  .fact dt{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+  .fact dd{margin:0;font-weight:600;text-align:right}
+  .fact dd .dot{color:var(--red)}
+
+  /* contato */
+  .links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .link-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-2);
+    padding:24px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+    transition:border-color .2s,background .2s,transform .2s}
+  .link-card:hover{border-color:rgba(241,89,85,.55);background:#141318;transform:translateY(-3px)}
+  .link-card .where{font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;align-items:center}
+  .link-card .where svg{color:var(--faint);transition:color .2s,transform .2s}
+  .link-card:hover .where svg{color:var(--red);transform:translate(2px,-2px)}
+  .link-card .handle{font-size:1.28rem;font-weight:700;letter-spacing:-.015em;word-break:break-all}
+  .link-card .handle .dot{color:var(--red)}
+  .link-card .note{color:var(--muted);font-size:.92rem;line-height:1.5;margin-top:5px}
+
+  footer{margin-top:90px;border-top:1px solid var(--line);padding:38px 0 46px}
+  .foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;color:var(--faint);font-size:.92rem}
+  .foot .wordmark{font-size:1.05rem;min-height:36px}
+
+  /* conteúdo sempre visível, sem depender de animação de rolagem */
+  .reveal{opacity:1;transform:none}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;gap:42px;padding:52px 0 52px}
+    .about-grid{grid-template-columns:1fr;gap:34px}
+    .links{grid-template-columns:1fr}
+    .link-card{min-height:0}
+    .nav-links a:not(.nav-cta){display:none}
+  }
+  @media (max-width:600px){
+    .project{grid-template-columns:1fr;padding:28px 4px;margin-inline:0;border-radius:0}
+    .project .idx{padding-top:0}
+    .project-link{justify-self:start;margin-top:16px}
+    section{padding-top:58px}
+    .code-body{font-size:.84rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .ticker-track,.pulse,.cursor{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#" aria-label="jnralncr.dev — início">jnralncr<span class="dot">.</span>dev</a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a class="nav-cta" href="https://github.com/zjunior06" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- hero -->
+  <div class="hero">
+    <div>
+      <span class="status"><span class="pulse" aria-hidden="true"></span>Brasil · construindo o Welo</span>
+      <h1>Oi, eu sou o Junior<span class="red">.</span><br>Construo produtos brasileiros para a internet.</h1>
+      <p class="lede">Sou <strong>desenvolvedor, criador do Welo</strong>, a rede social brasileira onde o feed é seu. Daqui do Brasil, toco o produto de ponta a ponta — e ainda sobra tempo pra criar ferramentas gratuitas pra quem cria na internet.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projetos">Ver projetos
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://weloapp.com.br" target="_blank" rel="noopener">Conhecer o Welo</a>
+      </div>
+    </div>
+
+    <div class="code-card" aria-label="Resumo em código">
+      <div class="code-head" aria-hidden="true"><i></i><i></i><i></i><span>junior.ts</span></div>
+      <div class="code-body" aria-hidden="true"><span class="k">const</span> <span class="v">junior</span> <span class="p">= {</span>
+  base<span class="p">:</span> <span class="s">"Brasil"</span><span class="p">,</span>
+  papel<span class="p">:</span> <span class="s">"Desenvolvedor, criador do Welo"</span><span class="p">,</span>
+  construindo<span class="p">: [</span>
+    <span class="s">"Welo"</span><span class="p">,</span>
+    <span class="s">"link.jnralncr.dev"</span><span class="p">,</span>
+  <span class="p">],</span>
+  lema<span class="p">:</span> <span class="s">"O feed é seu."</span><span class="r">,</span>
+<span class="p">};</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</main>
+
+<div class="ticker" aria-hidden="true">
+  <span class="ticker-track" id="ticker"></span>
+</div>
+
+<main class="wrap">
+  <!-- projetos -->
+  <section id="projetos">
+    <div class="section-head reveal"><span class="num">01</span><h2>Projetos</h2></div>
+    <p class="section-sub reveal">O que está no ar hoje — produto, ferramenta e site, todos feitos e mantidos por mim.</p>
+
+    <article class="project reveal">
+      <span class="idx">/01</span>
+      <div>
+        <h3>Welo <span class="badge">Produto principal</span></h3>
+        <p>A rede social brasileira que eu criei. <span class="slogan">“O feed é seu.”</span> Já disponível na Play Store.</p>
+        <div class="tags"><span class="tag">Rede social</span><span class="tag">Android · Play Store</span><span class="tag">weloapp.com.br</span></div>
+      </div>
+      <a class="project-link" href="https://weloapp.com.br" target="_blank" rel="noopener">weloapp.com.br
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </article>
+
+    <article class="project reveal">
+      <span class="idx">/02</span>
+      <div>
+        <h3>link<span class="dot">.</span>jnralncr<span class="dot">.</span>dev <span class="badge">100% gratuito</span></h3>
+        <p>Minha ferramenta de link na bio: 100% gratuita, do começo ao fim.</p>
+        <div class="tags"><span class="tag">Link na bio</span><span class="tag">100% gratuito</span></div>
+      </div>
+      <a class="project-link" href="https://link.jnralncr.dev" target="_blank" rel="noopener">link.jnralncr.dev
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </article>
+
+    <article class="project reveal">
+      <span class="idx">/03</span>
+      <div>
+        <h3>TDL — Tudo de Livros</h3>
+        <p>O site da TDL Tudo de Livros, livraria brasileira.</p>
+        <div class="tags"><span class="tag">Site</span><span class="tag">Livraria</span><span class="tag">tudodelivros.com.br</span></div>
+      </div>
+      <a class="project-link" href="https://tudodelivros.com.br" target="_blank" rel="noopener">tudodelivros.com.br
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </article>
+  </section>
+
+  <!-- sobre -->
+  <section id="sobre">
+    <div class="section-head reveal"><span class="num">02</span><h2>Sobre</h2></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>Sou brasileiro, desenvolvedor e criei o <strong>Welo</strong>, a rede social brasileira do slogan <strong>“O feed é seu.”</strong></p>
+        <p>Além dele, mantenho o link na bio 100% gratuito em <strong>link.jnralncr.dev</strong> e o site da <strong>TDL Tudo de Livros</strong>.</p>
+        <p>Este site é a minha casa na internet: o lugar onde os projetos moram e onde você me encontra.</p>
+      </div>
+      <dl class="facts reveal">
+        <div class="fact"><dt>Nome</dt><dd>Junior</dd></div>
+        <div class="fact"><dt>Base</dt><dd>Brasil</dd></div>
+        <div class="fact"><dt>Papel</dt><dd>Desenvolvedor, criador do Welo</dd></div>
+        <div class="fact"><dt>Site</dt><dd>jnralncr<span class="dot">.</span>dev</dd></div>
+        <div class="fact"><dt>Lema</dt><dd>“O feed é seu.”</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- contato -->
+  <section id="contato">
+    <div class="section-head reveal"><span class="num">03</span><h2>Onde me encontrar</h2></div>
+    <p class="section-sub reveal">Código no GitHub, bastidores no Instagram dev e o dia a dia no perfil pessoal.</p>
+
+    <div class="links">
+      <a class="link-card reveal" href="https://github.com/zjunior06" target="_blank" rel="noopener">
+        <span class="where">GitHub
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span>
+          <span class="handle">zjunior06</span>
+          <span class="note" style="display:block">Onde o código mora.</span>
+        </span>
+      </a>
+      <a class="link-card reveal" href="https://instagram.com/jnralncr.dev" target="_blank" rel="noopener">
+        <span class="where">Instagram · dev
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span>
+          <span class="handle">@jnralncr<span class="dot">.</span>dev</span>
+          <span class="note" style="display:block">Produtos, bastidores e novidades.</span>
+        </span>
+      </a>
+      <a class="link-card reveal" href="https://instagram.com/jnralncr" target="_blank" rel="noopener">
+        <span class="where">Instagram · pessoal
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span>
+          <span class="handle">@jnralncr</span>
+          <span class="note" style="display:block">O perfil pessoal.</span>
+        </span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="wordmark" href="#" aria-label="jnralncr.dev — voltar ao topo">jnralncr<span class="dot">.</span>dev</a>
+    <span>Feito no Brasil · © <span id="year">2026</span> Junior</span>
+    <span>“O feed é seu.”</span>
+  </div>
+</footer>
+
+<script>
+  // faixa repetida (duplicada para o loop fechar sem salto)
+  (function () {
+    var items = ["Welo", "O feed é seu", "link.jnralncr.dev", "100% gratuito", "Tudo de Livros", "Brasil"];
+    var chunk = items.map(function (t) { return t + ' <b>·</b> '; }).join("");
+    document.getElementById("ticker").innerHTML = chunk.repeat(4);
+  })();
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // entrada suave das seções
+  (function () {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
